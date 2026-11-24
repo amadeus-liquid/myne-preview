@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Myne Laboratories</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Layout: a clinical brochure. White header with the logo, a deep navy hero with a green glow, white sections with navy headings; the brand green only on actions and device marks. */
+:root {
+  --bg: #f4f7fb; --paper: #ffffff; --fg: #132040; --muted: #5a6b87; --line: #dfe6f0; --line2: #ccd6e5;
+  --navy: #1f4e8c; --navy-deep: #12305e; --navy-ink: #0b1f42; --green: #46b02c; --green-deep: #2f8a1c; --green-soft: #e6f6df; --navy-soft: #e9f0fa;
+  --on-dark: #ffffff; --shadow: 0 10px 30px rgba(18, 48, 94, .10); --shadow-sm: 0 2px 8px rgba(18, 48, 94, .08);
+  --font-latin: 'Manrope', 'Segoe UI', system-ui, sans-serif; --font-arabic: 'Cairo', 'Segoe UI', Tahoma, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c1527; --paper: #142039; --fg: #e9eef7; --muted: #a7b4ca; --line: #26344f; --line2: #324262;
+  --navy: #3f73c4; --navy-deep: #0f2448; --navy-ink: #081634; --green: #58c43b; --green-deep: #3f9f27; --green-soft: #193a14; --navy-soft: #1a2b4c;
+  --on-dark: #ffffff; --shadow: 0 10px 30px rgba(0,0,0,.35); --shadow-sm: 0 2px 8px rgba(0,0,0,.3); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0c1527; --paper: #142039; --fg: #e9eef7; --muted: #a7b4ca; --line: #26344f; --line2: #324262;
+  --navy: #3f73c4; --navy-deep: #0f2448; --navy-ink: #081634; --green: #58c43b; --green-deep: #3f9f27; --green-soft: #193a14; --navy-soft: #1a2b4c;
+  --on-dark: #ffffff; --shadow: 0 10px 30px rgba(0,0,0,.35); --shadow-sm: 0 2px 8px rgba(0,0,0,.3); color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-latin); font-size: 16px; line-height: 1.6; margin: 0 }
+body[dir="rtl"] { font-family: var(--font-arabic); font-size: 17px }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper) }
+a { color: var(--navy) }
+h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; margin: 0 }
+p { margin: 0 }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: var(--green-deep) }
+body[dir="rtl"] .eyebrow { letter-spacing: 0; font-size: 14px }
+/* ---------- header ---------- */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-sm) }
+.head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding-block: 10px }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--fg); min-width: 0 }
+.brand .lg { width: 86px; height: 46px; flex: none }
+.brand b { display: block; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; color: var(--navy); white-space: nowrap }
+.brand span { display: block; font-size: 15px; color: var(--navy); font-family: var(--font-arabic); font-weight: 700; line-height: 1.2 }
+nav { display: flex; gap: 4px; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none }
+nav::-webkit-scrollbar { display: none }
+nav a { text-decoration: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 15px; color: var(--fg); white-space: nowrap; position: relative }
+nav a:hover, nav a:focus-visible { background: var(--navy-soft); color: var(--navy); outline: none }
+nav a.on { color: var(--navy) }
+nav a.on::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 3px; border-radius: 3px; background: var(--green) }
+.acts { display: flex; align-items: center; gap: 8px }
+.lang { border: 1.5px solid var(--line2); background: var(--paper); color: var(--navy); border-radius: 999px; padding: 7px 12px; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px }
+.lang svg { width: 16px; height: 16px }
+.lang:hover, .lang:focus-visible { background: var(--navy-soft); outline: none }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; border-radius: 10px; padding: 12px 18px; font-weight: 800; font-size: 15px; border: 1.5px solid transparent; cursor: pointer; font-family: inherit; line-height: 1.2; transition: transform .12s, box-shadow .12s, background .12s }
+.btn:hover { transform: translateY(-1px) }
+.btn svg { width: 18px; height: 18px; flex: none }
+.btn.g { background: var(--green); color: #fff; box-shadow: 0 6px 18px rgba(70,176,44,.35) }
+.btn.g:hover { background: var(--green-deep) }
+.btn.w { background: var(--paper); color: var(--navy); border-color: var(--line2) }
+.btn.w:hover { background: var(--navy-soft) }
+.btn.o { background: rgba(255,255,255,.08); color: var(--on-dark); border-color: rgba(255,255,255,.35) }
+.btn.o:hover { background: rgba(255,255,255,.16) }
+.btn.n { background: var(--navy); color: #fff }
+.btn.n:hover { background: var(--navy-deep) }
+.btn.sm { padding: 9px 13px; font-size: 14px; border-radius: 999px }
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; background: radial-gradient(900px 500px at 85% 10%, rgba(70,176,44,.45), transparent 60%), linear-gradient(160deg, var(--navy-ink), var(--navy-deep) 55%, #163f78); color: var(--on-dark) }
+.hero .pat { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .12; pointer-events: none }
+.hero .wrap { position: relative; padding-block: 56px 52px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center }
+.hero .eyebrow { color: #9fe08a }
+.hero h1 { font-size: clamp(30px, 4.6vw, 50px); font-weight: 800; margin-top: 10px; letter-spacing: -.01em }
+body[dir="rtl"] .hero h1 { letter-spacing: 0; font-weight: 900 }
+.hero .lead { font-size: 18px; opacity: .9; margin-top: 16px; max-width: 34em; line-height: 1.65 }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px }
+.trust { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 26px; font-size: 14px; opacity: .85 }
+.trust span { display: inline-flex; align-items: center; gap: 6px }
+.trust svg { width: 16px; height: 16px; color: #9fe08a }
+.glance { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 18px; backdrop-filter: blur(6px); box-shadow: 0 20px 50px rgba(0,0,0,.25) }
+.glance .gh { display: flex; justify-content: space-between; align-items: center; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; font-weight: 800; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.14) }
+body[dir="rtl"] .glance .gh { letter-spacing: 0; font-size: 14px }
+.glance .gh i { width: 8px; height: 8px; border-radius: 50%; background: #5fd641; box-shadow: 0 0 0 4px rgba(95,214,65,.25); display: inline-block }
+.grow { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.1); text-decoration: none; color: inherit }
+.grow:last-child { border-bottom: 0 }
+.grow .mk { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.12); display: grid; place-items: center }
+.grow .mk svg { width: 24px; height: 24px }
+.grow b { display: block; font-size: 15px }
+.grow span { font-size: 13px; opacity: .78 }
+.grow em { font-style: normal; font-weight: 800; font-size: 14px; color: #9fe08a; white-space: nowrap; font-variant-numeric: tabular-nums }
+/* ---------- sections ---------- */
+section { padding-block: 56px }
+.sec-h { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 28px; flex-wrap: wrap }
+.sec-h h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; margin-top: 6px; color: var(--navy-ink) }
+:root[data-theme="dark"] .sec-h h2 { color: var(--fg) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sec-h h2 { color: var(--fg) } }
+.sec-h p { color: var(--muted); max-width: 44em; margin-top: 8px; font-size: 16px }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; min-width: 0; position: relative; overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .15s, box-shadow .15s, border-color .15s }
+.card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--green), var(--navy)) }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line2) }
+.mark { width: 56px; height: 56px; border-radius: 14px; background: var(--green-soft); color: var(--green-deep); display: grid; place-items: center }
+.mark svg { width: 32px; height: 32px }
+.card h3 { font-size: 19px; font-weight: 800; color: var(--navy-ink) }
+:root[data-theme="dark"] .card h3 { color: var(--fg) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card h3 { color: var(--fg) } }
+.card .k { font-size: 13px; color: var(--muted); font-weight: 700 }
+.card p { color: var(--muted); font-size: 15px }
+.card .more { margin-top: auto; color: var(--green-deep); font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 6px }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; counter-reset: s }
+.step { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px; position: relative; min-width: 0 }
+.step .n { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; margin-bottom: 12px; font-variant-numeric: tabular-nums }
+.step b { display: block; font-size: 17px; margin-bottom: 4px }
+.step p { color: var(--muted); font-size: 15px }
+.why { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px }
+.why div { padding: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; min-width: 0 }
+.why .ic { width: 42px; height: 42px; border-radius: 10px; background: var(--navy-soft); color: var(--navy); display: grid; place-items: center; margin-bottom: 12px }
+.why .ic svg { width: 24px; height: 24px }
+.why b { display: block; font-size: 17px; margin-bottom: 4px }
+.why p { color: var(--muted); font-size: 15px }
+.tech { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+.tech .tg { border: 1px solid var(--line); background: var(--paper); border-radius: 12px; padding: 12px 18px; font-weight: 800; color: var(--navy); font-size: 15px; display: inline-flex; align-items: center; gap: 10px }
+.tech .tg small { font-weight: 600; color: var(--muted); font-size: 13px }
+.chips { display: flex; flex-wrap: wrap; gap: 8px }
+.chip { background: var(--navy-soft); color: var(--navy); border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 700 }
+.band { background: linear-gradient(135deg, var(--navy-deep), #163f78); color: var(--on-dark) }
+.band a { color: var(--on-dark) }
+.cta-band .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-block: 40px }
+.cta-band h2 { font-size: 26px; font-weight: 800 }
+.cta-band p { opacity: .88; margin-top: 6px; max-width: 40em }
+/* ---------- device page ---------- */
+.dev-top { position: relative; overflow: hidden; background: radial-gradient(700px 400px at 90% 0%, rgba(70,176,44,.4), transparent 60%), linear-gradient(160deg, var(--navy-ink), var(--navy-deep)); color: var(--on-dark) }
+.dev-top .pat { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .12; pointer-events: none }
+.dev-top .wrap { position: relative; padding-block: 40px 36px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start }
+.dev-top .mark { width: 80px; height: 80px; border-radius: 20px; background: rgba(255,255,255,.12); color: #fff }
+.dev-top .mark svg { width: 46px; height: 46px }
+.dev-top h1 { font-size: clamp(26px, 3.8vw, 40px); font-weight: 800; margin-top: 4px }
+.dev-top .k { opacity: .82; font-weight: 700; font-size: 14px }
+.dev-top .lead { margin-top: 12px; font-size: 17px; max-width: 42em; opacity: .92 }
+.crumb { font-size: 14px; opacity: .8; margin-bottom: 6px }
+.crumb a { text-decoration: none; font-weight: 700 }
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 20px }
+.spec { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.4 }
+.spec b { color: #9fe08a; font-size: 16px }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px }
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 24px; min-width: 0 }
+.box h3 { font-size: 19px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 10px }
+.box h3 svg { width: 22px; height: 22px; color: var(--green-deep) }
+.box ul { margin: 0; padding-inline-start: 20px }
+.box li { margin-bottom: 7px }
+.tests-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px }
+.tg2 { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px; min-width: 0; border-top: 4px solid var(--green) }
+.tg2 h4 { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 4px }
+.tg2 .d { color: var(--muted); font-size: 14px; margin-bottom: 12px }
+.tg2 .chips .chip { background: var(--green-soft); color: var(--green-deep) }
+.note { background: var(--navy-soft); border-radius: 12px; padding: 14px 16px; color: var(--navy); font-size: 15px; display: flex; gap: 10px; align-items: start }
+.note svg { width: 20px; height: 20px; flex: none; margin-top: 2px }
+/* ---------- tests page ---------- */
+.search { width: 100%; max-width: 440px; border: 1.5px solid var(--line2); border-radius: 10px; padding: 12px 14px; font: inherit; background: var(--paper); color: var(--fg) }
+.search:focus { outline: 2px solid var(--green); outline-offset: 1px }
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; font-size: 15px }
+th, td { text-align: start; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { background: var(--navy-soft); color: var(--navy); font-size: 12px; text-transform: uppercase; letter-spacing: .1em }
+body[dir="rtl"] th { text-transform: none; letter-spacing: 0; font-size: 14px }
+tr:last-child td { border-bottom: 0 }
+td a { text-decoration: none; font-weight: 700 }
+.tablewrap { overflow-x: auto }
+/* ---------- contact ---------- */
+.contact { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px }
+.c-item { display: flex; gap: 14px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line) }
+.c-item:last-of-type { border-bottom: 0 }
+.c-item .ic { width: 42px; height: 42px; border-radius: 10px; background: var(--green-soft); color: var(--green-deep); display: grid; place-items: center; flex: none }
+.c-item svg { width: 22px; height: 22px }
+.c-item b { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 2px }
+body[dir="rtl"] .c-item b { text-transform: none; letter-spacing: 0; font-size: 14px }
+.c-item span { font-size: 17px; user-select: all; font-weight: 600 }
+.hours { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; font-size: 16px }
+.hours b { font-weight: 700 }
+.hours span { font-variant-numeric: tabular-nums }
+/* ---------- footer ---------- */
+footer { background: var(--navy-ink); color: var(--on-dark); padding-block: 44px 28px; font-size: 14px }
+footer a { color: var(--on-dark); text-decoration: none; opacity: .85 }
+footer a:hover { opacity: 1; text-decoration: underline }
+.fgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.12) }
+.fgrid h4 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-bottom: 12px; font-weight: 800 }
+body[dir="rtl"] .fgrid h4 { letter-spacing: 0; font-size: 15px }
+.fgrid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.fgrid .lg { width: 120px; height: 64px; display: block; margin-bottom: 10px }
+.fgrid p { opacity: .85; max-width: 32em; line-height: 1.6 }
+.fbot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 18px; opacity: .75 }
+.view[hidden] { display: none }
+.preview { position: fixed; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); inset-inline-end: calc(12px + env(safe-area-inset-right, 0px)); background: var(--navy); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .12em; padding: 6px 10px; border-radius: 999px; z-index: 8; opacity: .85 }
+body[dir="rtl"] .preview { letter-spacing: 0; font-size: 12px; inset-inline-end: calc(12px + env(safe-area-inset-left, 0px)) }
+@media (max-width: 860px) {
+  .head { grid-template-columns: 1fr auto; }
+  .head nav { grid-column: 1 / -1; justify-content: flex-start; margin-inline: -4px; padding-bottom: 2px }
+  .hero .wrap, .two, .contact { grid-template-columns: 1fr }
+  .dev-top .wrap { grid-template-columns: 1fr }
+  .fgrid { grid-template-columns: 1fr }
+  .brand .lg { width: 70px; height: 38px }
+  .brand b { font-size: 13px }
+  .brand span { font-size: 13px }
+  .btn.hd { padding: 9px 11px }
+  .btn.hd span { display: none }
+}
+@media (prefers-reduced-motion: reduce) { .btn, .card { transition: none } .btn:hover, .card:hover { transform: none } }
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="lg-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c8a1b"/><stop offset="1" stop-color="#66c93f"/></linearGradient>
+  <clipPath id="lg-c"><rect width="300" height="160"/></clipPath>
+  <pattern id="hex" width="56" height="64" patternUnits="userSpaceOnUse"><path d="M28 2 52 16v30L28 60 4 46V16z" fill="none" stroke="#fff" stroke-width="1.2"/></pattern>
+</defs></svg>
+
+<header><div class="wrap head">
+  <a class="brand" href="#home" id="brandA"></a>
+  <nav>
+    <a href="#home" data-t="nav_home" data-v="home"></a>
+    <a href="#services" data-t="nav_services" data-v="services"></a>
+    <a href="#tests" data-t="nav_tests" data-v="tests"></a>
+    <a href="#about" data-t="nav_about" data-v="about"></a>
+    <a href="#contact" data-t="nav_contact" data-v="contact"></a>
+  </nav>
+  <div class="acts">
+    <button class="lang" id="langBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span id="langTxt"></span></button>
+    <a class="btn g sm hd" href="https://wa.me/96171314003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg><span data-t="hd_wa"></span></a>
+  </div>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="view" id="v-home">
+  <div class="hero"><svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#hex)"/></svg><div class="wrap">
+    <div>
+      <div class="eyebrow" data-t="hero_eyebrow"></div>
+      <h1 data-t="hero_h"></h1>
+      <p class="lead" data-t="hero_p"></p>
+      <div class="cta">
+        <a class="btn g" href="https://wa.me/96171314003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg><span data-t="cta_wa"></span></a>
+        <a class="btn o" href="#services" data-t="cta_services"></a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><em style="font-style:normal" data-t="tr1"></em></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><em style="font-style:normal" data-t="tr2"></em></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><em style="font-style:normal" data-t="tr3"></em></span>
+      </div>
+    </div>
+    <div class="glance">
+      <div class="gh"><span data-t="gl_h"></span><i></i></div>
+      <div id="glance"></div>
+    </div>
+  </div></div>
+
+  <section><div class="wrap">
+    <div class="sec-h"><div><div class="eyebrow" data-t="dev_eb"></div><h2 data-t="dev_h"></h2><p data-t="dev_p"></p></div></div>
+    <div class="grid" id="homeDevices"></div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-h"><div><div class="eyebrow" data-t="st_eb"></div><h2 data-t="st_h"></h2></div></div>
+    <div class="steps" id="steps"></div>
+  </div></section>
+
+  <section style="background: var(--paper); border-block: 1px solid var(--line)"><div class="wrap">
+    <div class="sec-h"><div><div class="eyebrow" data-t="why_eb"></div><h2 data-t="why_h"></h2></div></div>
+    <div class="why" id="whyList"></div>
+    <div class="tech" style="margin-top:28px"><span style="font-weight:800;color:var(--muted);font-size:14px" data-t="tech_l"></span><span class="tg">Mindray <small data-t="tech_m"></small></span><span class="tg">Roche <small data-t="tech_r"></small></span><span class="tg">ISE <small data-t="tech_i"></small></span></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="sec-h"><div><div class="eyebrow" data-t="pop_eb"></div><h2 data-t="pop_h"></h2><p data-t="pop_p"></p></div><a class="btn n" href="#tests" data-t="pop_all"></a></div>
+    <div class="chips" id="popChips"></div>
+  </div></section>
+
+  <div class="band cta-band"><div class="wrap">
+    <div><h2 data-t="strip_h"></h2><p data-t="strip_p"></p></div>
+    <a class="btn g" href="https://wa.me/96171314003" target="_blank" rel="noopener"><span data-t="cta_wa"></span></a>
+  </div></div>
+</div>
+
+<!-- SERVICES -->
+<div class="view" id="v-services" hidden>
+  <section><div class="wrap">
+    <div class="sec-h"><div><div class="eyebrow" data-t="dev_eb"></div><h2 data-t="svc_h"></h2><p data-t="svc_p"></p></div></div>
+    <div class="grid" id="svcDevices"></div>
+  </div></section>
+</div>
+
+<!-- DEVICE -->
+<div class="view" id="v-device" hidden>
+  <div class="dev-top"><svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#hex)"/></svg><div class="wrap">
+    <div class="mark" id="dMark"></div>
+    <div>
+      <div class="crumb"><a href="#services" data-t="nav_services"></a> ›</div>
+      <div class="k" id="dKind"></div>
+      <h1 id="dName"></h1>
+      <p class="lead" id="dLead"></p>
+      <div class="specs" id="dSpecs"></div>
+    </div>
+  </div></div>
+  <section><div class="wrap two">
+    <div class="box"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="d_how"></span></h3><p id="dHow"></p></div>
+    <div class="box"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span data-t="d_who"></span></h3><ul id="dWho"></ul></div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-h"><div><div class="eyebrow" data-t="d_eb"></div><h2 data-t="d_tests"></h2><p id="dTestsP"></p></div></div>
+    <div class="tests-g" id="dGroups"></div>
+    <p class="note" style="margin-top:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span data-t="d_note"></span></p>
+  </div></section>
+</div>
+
+<!-- TESTS -->
+<div class="view" id="v-tests" hidden>
+  <section><div class="wrap">
+    <div class="sec-h"><div><div class="eyebrow" data-t="t_eb"></div><h2 data-t="t_h"></h2><p data-t="t_p"></p></div><input class="search" id="q" type="search" autocomplete="off"></div>
+    <div class="tablewrap"><table><thead><tr><th data-t="t_c1"></th><th data-t="t_c2"></th><th data-t="t_c3"></th></tr></thead><tbody id="tBody"></tbody></table></div>
+  </div></section>
+</div>
+
+<!-- ABOUT -->
+<div class="view" id="v-about" hidden>
+  <section><div class="wrap two">
+    <div><div class="eyebrow" data-t="a_eb"></div><h2 style="font-size:32px;font-weight:800;margin:6px 0 16px" data-t="a_h"></h2><p style="font-size:17px" data-t="a_p1"></p><p style="margin-top:14px;color:var(--muted)" data-t="a_p2"></p></div>
+    <div class="box"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-t="a_facts"></span></h3><ul id="aFacts"></ul></div>
+  </div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="v-contact" hidden>
+  <section><div class="wrap">
+    <div class="sec-h"><div><div class="eyebrow" data-t="c_eb"></div><h2 data-t="c_h"></h2><p data-t="c_p"></p></div></div>
+    <div class="contact">
+      <div class="box">
+        <div class="c-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/></svg></div><div><b data-t="c_phone"></b><span dir="ltr">+961 71 314 003</span></div></div>
+        <div class="c-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg></div><div><b data-t="c_mail"></b><span dir="ltr">mynelab2019@gmail.com</span></div></div>
+        <div class="c-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b data-t="c_addr"></b><span data-t="c_addr_v"></span></div></div>
+        <div class="cta"><a class="btn g" href="https://wa.me/96171314003" target="_blank" rel="noopener"><span data-t="cta_wa"></span></a><a class="btn w" href="https://www.google.com/maps/search/Sami+El+Solh+Street+Tayouneh+Beirut" target="_blank" rel="noopener" data-t="c_map"></a></div>
+      </div>
+      <div class="box" style="display:grid;gap:14px;align-content:start">
+        <h3 style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-t="c_hours"></span></h3>
+        <div class="hours" id="hours"></div>
+        <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span data-t="c_hours_note"></span></p>
+      </div>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><span class="lg" id="footLogo"></span><p data-t="foot_about"></p></div>
+    <div><h4 data-t="foot_pages"></h4><ul><li><a href="#services" data-t="nav_services"></a></li><li><a href="#tests" data-t="nav_tests"></a></li><li><a href="#about" data-t="nav_about"></a></li><li><a href="#contact" data-t="nav_contact"></a></li></ul></div>
+    <div><h4 data-t="foot_contact"></h4><ul><li dir="ltr" style="text-align:start">+961 71 314 003</li><li dir="ltr" style="text-align:start">mynelab2019@gmail.com</li><li data-t="foot_addr"></li></ul></div>
+  </div>
+  <div class="fbot"><span data-t="foot_l"></span><span data-t="foot_r"></span></div>
+</div></footer>
+<div class="preview" data-t="preview"></div>
+
+<script>
+// ---------- Texts ----------
+const UI = {
+en: { brand: 'Myne Laboratories', brand2: 'Medical laboratory · Tayouneh, Beirut', nav_home: 'Home', nav_services: 'Our analyzers', nav_tests: 'Tests', nav_about: 'About', nav_contact: 'Contact', lang: 'عربي',
+  hero_eyebrow: 'Medical laboratory in Tayouneh', hero_h: 'Accurate results, the same day, from modern automated analyzers.', hero_p: 'Blood count, electrolytes, biochemistry and hormones, run on four fully automated analyzers by a team that treats every sample as the one that matters.',
+  cta_wa: 'Message us on WhatsApp', cta_services: 'See our analyzers', f1: 'fully automated analyzers', f2b: '≈ 1 min', f2: 'for a complete blood count', f3b: '100+', f3: 'tests on the hormone menu', f4b: '9 min', f4: 'urgent cardiac results',
+  dev_h: 'Our analyzers', dev_p: 'Every test we offer is run on one of these four machines. Tap a device to see what it does and which tests it gives.', card_more: 'Device and tests →',
+  why_h: 'Why patients choose Myne', pop_h: 'Tests we run', pop_p: 'A selection. The full list is on the Tests page, with a search.', pop_all: 'All tests',
+  strip_h: 'Need a test?', strip_p: 'Write to us on WhatsApp: we tell you what to prepare, when to come and when your result is ready.',
+  svc_h: 'Our analyzers and what they give', svc_p: 'Four automated analyzers cover blood count, electrolytes, biochemistry and hormones. More devices will join this page as the laboratory grows.',
+  d_how: 'How it works', d_who: 'Who should take these tests', d_tests: 'Tests on this analyzer', d_note: 'A result never replaces your doctor. Bring your results to the doctor who asked for the test; the laboratory is happy to explain any value to you.',
+  t_h: 'Tests A to Z', t_p: 'Search by the name of the test or what it is for.', t_c1: 'Test', t_c2: 'What it is for', t_c3: 'Analyzer', t_search: 'Search a test: glucose, thyroid, iron…',
+  a_h: 'About Myne Laboratories', a_p1: 'Myne Laboratories is a medical laboratory in Tayouneh, Beirut, serving patients and doctors with blood count, electrolytes, biochemistry and hormone testing. Our analyzers are fully automated, which means a small sample, a fast result and a reading that does not depend on the operator\'s hand.',
+  a_p2: 'The laboratory is operated by Myne Medicals S.A.R.L. and keeps growing: new analyzers are added as our patients\' needs grow.', a_facts: 'At a glance',
+  c_h: 'Contact us', c_p: 'We answer on WhatsApp during opening hours.', c_phone: 'Phone and WhatsApp', c_mail: 'Email', c_addr: 'Address', c_addr_v: '3rd floor, Sunflower Theater Building, Kalot Center (opposite OMT), Sami El Solh Street, Tayouneh, Beirut', c_map: 'Open in Google Maps', c_hours: 'Opening hours', c_hours_note: 'Preview: the hours shown are an example until the laboratory confirms them.',
+  foot_l: '© Myne Medicals S.A.R.L. · Myne Laboratories, Tayouneh, Beirut', foot_r: 'Made with care for your health', preview: 'PREVIEW' },
+ar: { brand: 'مختبرات ماين', brand2: 'مختبر طبي · الطيونة، بيروت', nav_home: 'الرئيسية', nav_services: 'أجهزتنا', nav_tests: 'الفحوصات', nav_about: 'من نحن', nav_contact: 'اتصل بنا', lang: 'English',
+  hero_eyebrow: 'مختبر طبي في الطيونة', hero_h: 'نتائج دقيقة في اليوم نفسه، بأجهزة تحليل آلية حديثة.', hero_p: 'تعداد الدم، الأملاح، الكيمياء الحيوية والهرمونات، على أربعة أجهزة آلية بالكامل وفريق يتعامل مع كل عيّنة كأنها الأهم.',
+  cta_wa: 'راسلنا على واتساب', cta_services: 'تعرّف على أجهزتنا', f1: 'أجهزة تحليل آلية بالكامل', f2b: '≈ دقيقة', f2: 'لتعداد الدم الكامل', f3b: '+100', f3: 'فحص في قائمة الهرمونات', f4b: '9 دقائق', f4: 'لنتائج القلب الطارئة',
+  dev_h: 'أجهزتنا', dev_p: 'كل فحص نقدّمه يُجرى على واحد من هذه الأجهزة الأربعة. اضغط على الجهاز لتعرف ما يفعله وأيّ فحوصات يعطي.', card_more: 'الجهاز وفحوصاته ←',
+  why_h: 'لماذا يختار المرضى ماين', pop_h: 'فحوصات نقدّمها', pop_p: 'عيّنة من الفحوصات. القائمة الكاملة في صفحة الفحوصات مع خانة بحث.', pop_all: 'كل الفحوصات',
+  strip_h: 'تحتاج إلى فحص؟', strip_p: 'راسلنا على واتساب: نخبرك بما تحضّره، ومتى تأتي، ومتى تكون نتيجتك جاهزة.',
+  svc_h: 'أجهزتنا وما تقدّمه', svc_p: 'أربعة أجهزة آلية تغطي تعداد الدم والأملاح والكيمياء الحيوية والهرمونات. وستنضم أجهزة جديدة إلى هذه الصفحة مع توسّع المختبر.',
+  d_how: 'كيف يعمل', d_who: 'لمن هذه الفحوصات', d_tests: 'الفحوصات على هذا الجهاز', d_note: 'النتيجة لا تغني عن الطبيب. احمل نتائجك إلى الطبيب الذي طلب الفحص، ويسعد المختبر بشرح أيّ قيمة لك.',
+  t_h: 'الفحوصات من الألف إلى الياء', t_p: 'ابحث باسم الفحص أو بما يُطلب من أجله.', t_c1: 'الفحص', t_c2: 'ما الغاية منه', t_c3: 'الجهاز', t_search: 'ابحث عن فحص: سكر، غدة درقية، حديد…',
+  a_h: 'عن مختبرات ماين', a_p1: 'مختبرات ماين مختبر طبي في الطيونة، بيروت، يخدم المرضى والأطباء بفحوصات تعداد الدم والأملاح والكيمياء الحيوية والهرمونات. أجهزتنا آلية بالكامل، أي عيّنة صغيرة، ونتيجة سريعة، وقراءة لا تعتمد على يد المشغّل.',
+  a_p2: 'يُدار المختبر من قبل شركة ماين مديكال ش.م.م. ويواصل التوسّع: تُضاف أجهزة جديدة مع تنامي احتياجات مرضانا.', a_facts: 'في لمحة',
+  c_h: 'اتصل بنا', c_p: 'نجيب على واتساب خلال ساعات العمل.', c_phone: 'الهاتف وواتساب', c_mail: 'البريد الإلكتروني', c_addr: 'العنوان', c_addr_v: 'الطيونة، أول شارع سامي الصلح، مقابل OMT، سنتر كالوت (مبنى مسرح دوار الشمس)، الطابق الثالث، بيروت', c_map: 'افتح في خرائط غوغل', c_hours: 'ساعات العمل', c_hours_note: 'معاينة: الساعات المعروضة مثال إلى أن يؤكّدها المختبر.',
+  foot_l: '© شركة ماين مديكال ش.م.م. · مختبرات ماين، الطيونة، بيروت', foot_r: 'بعناية من أجل صحتك', preview: 'معاينة' }
+};
+const WHY = [
+  { en: ['Results the same day', 'Automated analyzers give most results within the hour of the sample.'], ar: ['النتائج في اليوم نفسه', 'الأجهزة الآلية تعطي معظم النتائج خلال ساعة من أخذ العيّنة.'] },
+  { en: ['A few drops are enough', 'A finger-prick is enough for a blood count, so children and the elderly are comfortable.'], ar: ['بضع قطرات تكفي', 'وخزة إصبع تكفي لتعداد الدم، فيرتاح الأطفال وكبار السن.'] },
+  { en: ['Hospital-grade methods', 'The same Roche and Mindray technologies used in large hospital laboratories.'], ar: ['أساليب بمستوى المستشفيات', 'التقنيات نفسها من Roche وMindray المستخدمة في مختبرات المستشفيات الكبرى.'] },
+  { en: ['In the heart of Tayouneh', 'Sami El Solh Street, opposite OMT, third floor. Easy to reach, easy to park.'], ar: ['في قلب الطيونة', 'شارع سامي الصلح، مقابل OMT، الطابق الثالث. سهل الوصول وسهل الركن.'] }
+];
+const HOURS = { en: [['Monday to Friday', '7:00 – 19:00'], ['Saturday', '7:00 – 15:00'], ['Sunday', 'Closed']], ar: [['الاثنين إلى الجمعة', '7:00 – 19:00'], ['السبت', '7:00 – 15:00'], ['الأحد', 'مغلق']] };
+const ICONS = {
+  cbc: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="12" r="5"/><circle cx="21" cy="20" r="5"/><circle cx="23" cy="9" r="3"/><circle cx="9" cy="23" r="3"/></svg>',
+  ise: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4h16M10 4v9l-6 13a2 2 0 0 0 2 3h20a2 2 0 0 0 2-3l-6-13V4"/><path d="M8 21h16"/></svg>',
+  chem: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="8" width="24" height="18" rx="3"/><path d="M9 20l4-5 4 3 6-7"/><path d="M12 29h8"/></svg>',
+  immuno: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 4v10M16 14l-5 5M16 14l5 5"/><circle cx="16" cy="24" r="4"/><path d="M4 16h4M24 16h4"/></svg>'
+};
+// ---------- Devices ----------
+// One block per analyzer. To add a device later: add one object here; the cards, the page and the tests list follow by themselves.
+const DEVICES = [
+ { id: 'cbc', icon: 'cbc',
+   en: { kind: 'Hematology', name: 'Automated Blood Count Analyzer', maker: 'Mindray · 3-part differential', lead: 'Counts and measures the cells in your blood from a few drops, with the result in about a minute per sample.',
+     specs: ['Result in <b>about 1 minute</b>', '<b>Finger-prick</b> sample accepted', '<b>21</b> blood values in one run', 'Cyanide-free reagents'],
+     how: 'A few drops of blood pass through a tiny opening one cell at a time. Each cell changes an electric current as it passes, and the size of that change tells the analyzer what the cell is and how big it is (the impedance method). Hemoglobin is measured by the light the sample absorbs. White cells are split into lymphocytes, mid cells and granulocytes.',
+     who: ['Routine check-ups and before surgery', 'Fatigue, pallor, dizziness: anemia check', 'Fever or infection: white cells', 'Bruising or bleeding: platelets', 'Children: a finger-prick is enough'],
+     testsP: 'One test, the complete blood count, reads your red cells, white cells and platelets.',
+     groups: [
+       { name: 'Complete blood count (CBC)', d: 'The one test this analyzer runs: red cells, white cells and platelets, with their sizes and counts.', tests: ['WBC', 'RBC', 'Hemoglobin (HGB)', 'Hematocrit (HCT)', 'Platelets (PLT)', 'MCV', 'MCH', 'MCHC', 'RDW', 'MPV'] },
+       { name: 'Red cells and hemoglobin', d: 'Low values mean anemia (iron, vitamin B12, blood loss); high values can mean dehydration. The size and colour values tell which kind of anemia.', tests: ['Anemia check', 'Iron-deficiency pattern', 'Vitamin-deficiency pattern'] },
+       { name: 'White cells (3-part differential)', d: 'High counts point to infection or inflammation: granulocytes rise with bacterial infections, lymphocytes with viral ones.', tests: ['Lymphocytes', 'Mid cells (monocytes)', 'Granulocytes (neutrophils)'] },
+       { name: 'Platelets', d: 'Low platelets mean a bleeding or bruising risk; high platelets a clotting risk.', tests: ['Platelet count', 'MPV', 'PDW', 'PCT'] } ] },
+   ar: { kind: 'أمراض الدم', name: 'جهاز تعداد الدم الآلي', maker: 'Mindray · تفريق ثلاثي', lead: 'يعدّ خلايا دمك ويقيسها من بضع قطرات، والنتيجة خلال نحو دقيقة لكل عيّنة.',
+     specs: ['النتيجة خلال <b>نحو دقيقة</b>', 'تكفي <b>وخزة إصبع</b>', '<b>21</b> قيمة في تحليل واحد', 'مواد كاشفة خالية من السيانيد'],
+     how: 'تمرّ بضع قطرات من الدم عبر فتحة دقيقة خلية خلية. كل خلية تغيّر تياراً كهربائياً عند مرورها، ومقدار هذا التغيّر يخبر الجهاز بنوع الخلية وحجمها (طريقة الممانعة). ويُقاس الهيموغلوبين من الضوء الذي تمتصه العيّنة. وتُقسَّم الكريات البيض إلى لمفاويات وخلايا وسطية وخلايا محبّبة.',
+     who: ['الفحص الدوري وما قبل العمليات الجراحية', 'التعب والشحوب والدوار: فحص فقر الدم', 'الحمى أو الالتهاب: الكريات البيض', 'الكدمات أو النزيف: الصفائح', 'الأطفال: وخزة إصبع تكفي'],
+     testsP: 'فحص واحد، تعداد الدم الكامل، يقرأ كريات دمك الحمر والبيض وصفائحك.',
+     groups: [
+       { name: 'تعداد الدم الكامل (CBC)', d: 'الفحص الذي يُجريه هذا الجهاز: الكريات الحمر والبيض والصفائح، بأحجامها وأعدادها.', tests: ['الكريات البيض WBC', 'الكريات الحمر RBC', 'الهيموغلوبين HGB', 'الهيماتوكريت HCT', 'الصفائح PLT', 'MCV', 'MCH', 'MCHC', 'RDW', 'MPV'] },
+       { name: 'الكريات الحمر والهيموغلوبين', d: 'القيم المنخفضة تعني فقر الدم (الحديد، فيتامين B12، فقدان الدم)؛ والمرتفعة قد تعني الجفاف. وقيم الحجم واللون تحدّد نوع فقر الدم.', tests: ['فحص فقر الدم', 'نمط نقص الحديد', 'نمط نقص الفيتامينات'] },
+       { name: 'الكريات البيض (تفريق ثلاثي)', d: 'الأعداد المرتفعة تدلّ على التهاب أو عدوى: ترتفع الخلايا المحبّبة مع العدوى البكتيرية، واللمفاويات مع الفيروسية.', tests: ['اللمفاويات', 'الخلايا الوسطية', 'الخلايا المحبّبة'] },
+       { name: 'الصفائح', d: 'الصفائح المنخفضة تعني خطر نزيف أو كدمات؛ والمرتفعة خطر تجلّط.', tests: ['عدد الصفائح', 'MPV', 'PDW', 'PCT'] } ] } },
+ { id: 'electrolytes', icon: 'ise',
+   en: { kind: 'Electrolytes', name: 'Electrolyte Analyzer', maker: 'Ion-selective electrodes (ISE)', lead: 'Measures the salts in your blood that keep your heart, nerves and kidneys working, in about a minute.',
+     specs: ['Result in <b>about 1 minute</b>', '<b>A few drops</b> of blood', 'Sodium, potassium, chloride', 'Blood, serum, plasma or urine'],
+     how: 'The sample touches a row of electrodes. Each electrode has a membrane that reacts to one salt only: sodium, potassium or chloride. The salt creates a tiny voltage, and the size of the voltage is the concentration. No colour reaction, no dilution, so the reading is not thrown off by high fat or protein in the blood.',
+     who: ['Weakness, cramps, nausea or confusion', 'Irregular heartbeat: potassium check', 'Vomiting, diarrhoea or dehydration', 'Kidney disease, heart failure, high blood pressure', 'Patients on water pills or blood-pressure medicines'],
+     testsP: 'The electrolyte panel: your body\'s salt and water balance. No fasting needed.',
+     groups: [
+       { name: 'Electrolyte panel', d: 'Sodium controls body water, nerves and muscles. Potassium controls the heart\'s rhythm. Chloride tracks fluid balance and blood acidity.', tests: ['Sodium (Na+)', 'Potassium (K+)', 'Chloride (Cl-)'] },
+       { name: 'Follow-up panels', d: 'The same test, ordered to follow a treatment: kidney disease, heart failure, high blood pressure, diabetes, diuretics.', tests: ['Kidney follow-up', 'Heart-failure follow-up', 'Diuretic follow-up'] } ] },
+   ar: { kind: 'الأملاح', name: 'جهاز تحليل الأملاح', maker: 'أقطاب انتقائية للأيونات (ISE)', lead: 'يقيس أملاح دمك التي تُبقي قلبك وأعصابك وكليتيك تعمل، خلال نحو دقيقة.',
+     specs: ['النتيجة خلال <b>نحو دقيقة</b>', '<b>بضع قطرات</b> من الدم', 'الصوديوم والبوتاسيوم والكلور', 'دم أو مصل أو بلازما أو بول'],
+     how: 'تلامس العيّنة صفّاً من الأقطاب. لكل قطب غشاء يتفاعل مع ملح واحد فقط: الصوديوم أو البوتاسيوم أو الكلور. يولّد الملح جهداً كهربائياً صغيراً، ومقدار هذا الجهد هو التركيز. لا تفاعل لوني ولا تخفيف، فلا تتأثر القراءة بارتفاع الدهون أو البروتين في الدم.',
+     who: ['الضعف أو التشنّجات أو الغثيان أو التشوّش', 'اضطراب ضربات القلب: فحص البوتاسيوم', 'التقيؤ أو الإسهال أو الجفاف', 'أمراض الكلى وقصور القلب وارتفاع الضغط', 'من يتناول مدرّات البول أو أدوية الضغط'],
+     testsP: 'فحص الأملاح: توازن الماء والملح في جسمك. لا حاجة إلى الصيام.',
+     groups: [
+       { name: 'فحص الأملاح', d: 'الصوديوم يضبط ماء الجسم والأعصاب والعضلات. البوتاسيوم يضبط نظم القلب. الكلور يتابع توازن السوائل وحموضة الدم.', tests: ['الصوديوم (Na+)', 'البوتاسيوم (K+)', 'الكلور (Cl-)'] },
+       { name: 'فحوصات المتابعة', d: 'الفحص نفسه يُطلب لمتابعة علاج: أمراض الكلى، قصور القلب، ارتفاع الضغط، السكري، مدرّات البول.', tests: ['متابعة الكلى', 'متابعة قصور القلب', 'متابعة مدرّات البول'] } ] } },
+ { id: 'chemistry', icon: 'chem',
+   en: { kind: 'Biochemistry', name: 'Clinical Chemistry Analyzer', maker: 'Mindray BS series · fully automated', lead: 'Measures the sugar, fats, enzymes, proteins and minerals in your blood to show how your kidneys, liver, heart and pancreas are working.',
+     specs: ['Up to <b>200 tests</b> an hour', '<b>Small sample</b>, refrigerated reagents', 'Barcode tracking of every sample', 'Urgent samples go first'],
+     how: 'A drop of your serum meets a reagent in a tiny cup and the mixture changes colour. A lamp shines through it and a sensor measures how much light is absorbed: more colour means more of the substance. The analyzer runs dozens of such reactions side by side, each tracked by barcode, with the reagents kept cool so every result stays true.',
+     who: ['Annual check-up: kidney, liver, lipids, sugar', 'Diabetes: glucose and the 3-month average (HbA1c)', 'Cholesterol and heart risk', 'Medicines that need liver or kidney follow-up', 'Gout, bone and mineral problems'],
+     testsP: 'The routine biochemistry menu, grouped by what each panel tells your doctor.',
+     groups: [
+       { name: 'Kidney', d: 'How well the kidneys filter waste; catches kidney problems early. Uric acid also points to gout.', tests: ['Urea (BUN)', 'Creatinine', 'Uric acid'] },
+       { name: 'Liver', d: 'Enzymes rise when liver cells are damaged or bile ducts are blocked; bilirubin shows jaundice; albumin and protein show nutrition.', tests: ['ALT (SGPT)', 'AST (SGOT)', 'ALP', 'GGT', 'Bilirubin', 'Albumin', 'Total protein'] },
+       { name: 'Lipids and heart risk', d: 'Cholesterol and triglycerides: the risk of heart disease and stroke. LDL is the "bad" cholesterol that blocks arteries.', tests: ['Total cholesterol', 'HDL', 'LDL', 'Triglycerides'] },
+       { name: 'Sugar and diabetes', d: 'Glucose is the sugar now; HbA1c is the average over the last 2 to 3 months.', tests: ['Glucose (fasting)', 'Glucose (random)', 'HbA1c'] },
+       { name: 'Heart and muscle enzymes', d: 'CK rises with muscle damage, CK-MB points to the heart muscle, LDH to tissue damage anywhere.', tests: ['CK', 'CK-MB', 'LDH'] },
+       { name: 'Minerals', d: 'Bones, kidneys and the parathyroid gland; iron for anemia or iron overload.', tests: ['Calcium', 'Phosphorus', 'Magnesium', 'Iron'] },
+       { name: 'Inflammation and pancreas', d: 'CRP rises with infection and inflammation; amylase and lipase with pancreatitis.', tests: ['CRP', 'Amylase', 'Lipase'] } ] },
+   ar: { kind: 'الكيمياء الحيوية', name: 'جهاز الكيمياء السريرية', maker: 'Mindray سلسلة BS · آلي بالكامل', lead: 'يقيس السكر والدهون والإنزيمات والبروتينات والمعادن في دمك ليُظهر كيف تعمل كليتاك وكبدك وقلبك وبنكرياسك.',
+     specs: ['حتى <b>200 فحص</b> في الساعة', '<b>عيّنة صغيرة</b> ومواد كاشفة مبرّدة', 'تتبّع كل عيّنة بالباركود', 'العيّنات الطارئة أولاً'],
+     how: 'تلتقي قطرة من مصلك بمادة كاشفة في كأس دقيقة فيتغيّر لون المزيج. يمرّ ضوء مصباح عبره ويقيس حسّاس مقدار الضوء الممتص: لون أكثر يعني مادة أكثر. يُجري الجهاز عشرات هذه التفاعلات جنباً إلى جنب، كل منها متتبَّع بالباركود، والمواد الكاشفة مبرّدة لتبقى كل نتيجة صحيحة.',
+     who: ['الفحص السنوي: الكلى والكبد والدهون والسكر', 'السكري: الغلوكوز ومعدّل ثلاثة أشهر (HbA1c)', 'الكولسترول وخطر أمراض القلب', 'أدوية تحتاج متابعة الكبد أو الكلى', 'النقرس ومشاكل العظام والمعادن'],
+     testsP: 'قائمة الكيمياء الحيوية الروتينية، مجمّعة بحسب ما يخبر به كل فحص طبيبك.',
+     groups: [
+       { name: 'الكلى', d: 'مدى كفاءة الكليتين في تصفية الفضلات؛ يكشف مشاكل الكلى مبكراً. وحمض اليوريك يدلّ على النقرس.', tests: ['اليوريا (BUN)', 'الكرياتينين', 'حمض اليوريك'] },
+       { name: 'الكبد', d: 'ترتفع الإنزيمات عند تضرّر خلايا الكبد أو انسداد القنوات الصفراوية؛ البيليروبين يُظهر اليرقان؛ الألبومين والبروتين يُظهران التغذية.', tests: ['ALT (SGPT)', 'AST (SGOT)', 'ALP', 'GGT', 'البيليروبين', 'الألبومين', 'البروتين الكلي'] },
+       { name: 'الدهون وخطر القلب', d: 'الكولسترول والدهون الثلاثية: خطر أمراض القلب والجلطات. LDL هو الكولسترول "الضار" الذي يسدّ الشرايين.', tests: ['الكولسترول الكلي', 'HDL', 'LDL', 'الدهون الثلاثية'] },
+       { name: 'السكر والسكري', d: 'الغلوكوز هو السكر الآن؛ وHbA1c المعدّل خلال الشهرين أو الثلاثة الماضية.', tests: ['الغلوكوز (صائم)', 'الغلوكوز (عشوائي)', 'HbA1c'] },
+       { name: 'إنزيمات القلب والعضلات', d: 'يرتفع CK مع تضرّر العضلات، وCK-MB يدلّ على عضلة القلب، وLDH على تضرّر الأنسجة في أي مكان.', tests: ['CK', 'CK-MB', 'LDH'] },
+       { name: 'المعادن', d: 'العظام والكلى والغدة جار الدرقية؛ والحديد لفقر الدم أو فرط الحديد.', tests: ['الكالسيوم', 'الفوسفور', 'المغنيزيوم', 'الحديد'] },
+       { name: 'الالتهاب والبنكرياس', d: 'يرتفع CRP مع العدوى والالتهاب؛ والأميلاز والليباز مع التهاب البنكرياس.', tests: ['CRP', 'الأميلاز', 'الليباز'] } ] } },
+ { id: 'hormones', icon: 'immuno',
+   en: { kind: 'Hormones and markers', name: 'Immunoassay Analyzer', maker: 'Roche cobas e 411 · electrochemiluminescence', lead: 'Measures tiny amounts of hormones, vitamins, tumor markers and virus markers with the same Roche method used in large hospital laboratories.',
+     specs: ['Up to <b>86 tests</b> an hour', 'Urgent cardiac results in <b>9 minutes</b>', '<b>100+</b> tests on the menu', 'No carry-over between patients'],
+     how: 'Antibodies that lock onto one target molecule, a hormone or a marker, carry a tag that glows when a small voltage is applied. The analyzer measures that light: the brighter it is, the more of the substance in your sample. This method, called electrochemiluminescence, is very sensitive, so it detects very low levels, and it stays accurate from very low to very high values without re-dilution. Disposable tips and cups mean nothing passes from one patient\'s sample to the next.',
+     who: ['Thyroid: tiredness, weight change, palpitations', 'Fertility, pregnancy and period problems', 'Vitamin D and B12 deficiency', 'Cancer follow-up with tumor markers', 'Chest pain: urgent troponin', 'Hepatitis and HIV screening'],
+     testsP: 'The immunoassay menu, grouped by what each panel is for. Availability of each test is confirmed by the laboratory.',
+     groups: [
+       { name: 'Thyroid', d: 'An under- or over-active thyroid and autoimmune thyroid disease (Hashimoto\'s, Graves\').', tests: ['TSH', 'Free T4', 'Free T3', 'Anti-TPO'] },
+       { name: 'Fertility and reproduction', d: 'Pregnancy, period problems, infertility, egg reserve (AMH), PCOS, low testosterone, menopause.', tests: ['Beta-hCG', 'FSH', 'LH', 'Prolactin', 'Estradiol', 'Progesterone', 'Testosterone', 'AMH'] },
+       { name: 'Tumor markers', d: 'Following prostate, bowel, liver, ovarian, breast and pancreatic cancers and their treatment, as the doctor orders.', tests: ['PSA', 'CEA', 'AFP', 'CA 125', 'CA 15-3', 'CA 19-9'] },
+       { name: 'Vitamins and anemia', d: 'Deficiencies behind bone pain, fatigue, nerve symptoms and anemia; ferritin shows the iron stores.', tests: ['Vitamin D', 'Vitamin B12', 'Folate', 'Ferritin'] },
+       { name: 'Heart', d: 'Troponin for a heart attack, NT-proBNP for heart failure. Urgent results in 9 minutes.', tests: ['Troponin T (hs)', 'NT-proBNP'] },
+       { name: 'Infectious disease', d: 'Screening for hepatitis B, hepatitis C and HIV.', tests: ['HBsAg', 'Anti-HCV', 'HIV combi'] },
+       { name: 'Diabetes and adrenal', d: 'How much insulin the body makes; cortisol, the stress hormone, for adrenal disorders.', tests: ['Insulin', 'C-peptide', 'Cortisol'] } ] },
+   ar: { kind: 'الهرمونات والمؤشرات', name: 'جهاز المقايسة المناعية', maker: 'Roche cobas e 411 · التلألؤ الكهروكيميائي', lead: 'يقيس كميات دقيقة من الهرمونات والفيتامينات ومؤشرات الأورام والفيروسات بطريقة Roche نفسها المستخدمة في مختبرات المستشفيات الكبرى.',
+     specs: ['حتى <b>86 فحصاً</b> في الساعة', 'نتائج القلب الطارئة خلال <b>9 دقائق</b>', '<b>+100</b> فحص في القائمة', 'لا انتقال بين عيّنات المرضى'],
+     how: 'أجسام مضادة تلتصق بجزيء واحد مستهدف، هرمون أو مؤشر، تحمل علامة تتوهّج عند تطبيق جهد كهربائي صغير. يقيس الجهاز هذا الضوء: كلما كان أسطع كانت المادة أكثر في عيّنتك. هذه الطريقة، التلألؤ الكهروكيميائي، شديدة الحساسية فتكشف المستويات المنخفضة جداً، وتبقى دقيقة من القيم المنخفضة جداً إلى المرتفعة جداً دون إعادة تخفيف. والرؤوس والكؤوس تُستعمل لمرة واحدة فلا ينتقل شيء من عيّنة مريض إلى آخر.',
+     who: ['الغدة الدرقية: التعب وتغيّر الوزن والخفقان', 'الخصوبة والحمل واضطرابات الدورة', 'نقص فيتامين D وB12', 'متابعة السرطان بمؤشرات الأورام', 'ألم الصدر: تروبونين طارئ', 'فحص التهاب الكبد وHIV'],
+     testsP: 'قائمة المقايسة المناعية، مجمّعة بحسب الغاية من كل فحص. يؤكّد المختبر توافر كل فحص.',
+     groups: [
+       { name: 'الغدة الدرقية', d: 'خمول الغدة الدرقية أو فرط نشاطها وأمراضها المناعية (هاشيموتو، غريفز).', tests: ['TSH', 'Free T4', 'Free T3', 'Anti-TPO'] },
+       { name: 'الخصوبة والإنجاب', d: 'الحمل واضطرابات الدورة والعقم ومخزون البويضات (AMH) وتكيّس المبايض ونقص التستوستيرون وسن اليأس.', tests: ['Beta-hCG', 'FSH', 'LH', 'البرولاكتين', 'الإستراديول', 'البروجسترون', 'التستوستيرون', 'AMH'] },
+       { name: 'مؤشرات الأورام', d: 'متابعة سرطان البروستات والأمعاء والكبد والمبيض والثدي والبنكرياس وعلاجها، بحسب طلب الطبيب.', tests: ['PSA', 'CEA', 'AFP', 'CA 125', 'CA 15-3', 'CA 19-9'] },
+       { name: 'الفيتامينات وفقر الدم', d: 'النقص الذي يقف وراء ألم العظام والتعب وأعراض الأعصاب وفقر الدم؛ والفيريتين يُظهر مخزون الحديد.', tests: ['فيتامين D', 'فيتامين B12', 'حمض الفوليك', 'الفيريتين'] },
+       { name: 'القلب', d: 'التروبونين للنوبة القلبية، وNT-proBNP لقصور القلب. نتائج طارئة خلال 9 دقائق.', tests: ['Troponin T (hs)', 'NT-proBNP'] },
+       { name: 'الأمراض المعدية', d: 'فحص التهاب الكبد B وC وفيروس HIV.', tests: ['HBsAg', 'Anti-HCV', 'HIV combi'] },
+       { name: 'السكري والغدة الكظرية', d: 'كمية الإنسولين التي يصنعها الجسم؛ والكورتيزول، هرمون التوتر، لاضطرابات الغدة الكظرية.', tests: ['الإنسولين', 'C-peptide', 'الكورتيزول'] } ] } }
+];
+const POPULAR = { en: ['CBC', 'Glucose', 'HbA1c', 'Cholesterol', 'TSH', 'Vitamin D', 'Ferritin', 'Creatinine', 'Liver enzymes', 'Beta-hCG', 'PSA', 'Electrolytes'], ar: ['تعداد الدم', 'الغلوكوز', 'HbA1c', 'الكولسترول', 'TSH', 'فيتامين D', 'الفيريتين', 'الكرياتينين', 'إنزيمات الكبد', 'Beta-hCG', 'PSA', 'الأملاح'] };
+const AFACTS = { en: ['Four fully automated analyzers', 'Blood count in about a minute', 'Hormone and marker menu of 100+ tests', 'Tayouneh, Sami El Solh Street, opposite OMT', 'Operated by Myne Medicals S.A.R.L.'], ar: ['أربعة أجهزة تحليل آلية بالكامل', 'تعداد الدم خلال نحو دقيقة', 'قائمة هرمونات ومؤشرات تضمّ أكثر من 100 فحص', 'الطيونة، شارع سامي الصلح، مقابل OMT', 'تديره شركة ماين مديكال ش.م.م.'] };
+
+// ---------- Extra texts for the second version ----------
+Object.assign(UI.en, { hd_wa: 'WhatsApp', tr1: 'Four automated analyzers', tr2: 'Results explained to you', tr3: 'Sami El Solh St, opposite OMT', gl_h: 'Our analyzers at a glance',
+  dev_eb: 'Our services', st_eb: 'How it works', st_h: 'A visit in three steps', why_eb: 'Why Myne', pop_eb: 'Most requested', d_eb: 'Analyses', t_eb: 'Full list', a_eb: 'About us', c_eb: 'Visit us',
+  tech_l: 'Technology we run on', tech_m: 'hematology and chemistry', tech_r: 'cobas immunoassay', tech_i: 'electrolytes',
+  foot_about: 'A medical laboratory in Tayouneh, Beirut: blood count, electrolytes, biochemistry and hormones on fully automated analyzers.', foot_pages: 'Pages', foot_contact: 'Contact', foot_addr: 'Sunflower Theater Bldg, 3rd floor, Sami El Solh St, Tayouneh' });
+Object.assign(UI.ar, { hd_wa: 'واتساب', tr1: 'أربعة أجهزة تحليل آلية', tr2: 'نشرح لك نتائجك', tr3: 'شارع سامي الصلح، مقابل OMT', gl_h: 'أجهزتنا في لمحة',
+  dev_eb: 'خدماتنا', st_eb: 'كيف تتم الزيارة', st_h: 'زيارتك في ثلاث خطوات', why_eb: 'لماذا ماين', pop_eb: 'الأكثر طلباً', d_eb: 'التحاليل', t_eb: 'القائمة الكاملة', a_eb: 'من نحن', c_eb: 'زورونا',
+  tech_l: 'التقنيات التي نعمل بها', tech_m: 'أمراض الدم والكيمياء', tech_r: 'المقايسة المناعية cobas', tech_i: 'الأملاح',
+  foot_about: 'مختبر طبي في الطيونة، بيروت: تعداد الدم والأملاح والكيمياء الحيوية والهرمونات على أجهزة آلية بالكامل.', foot_pages: 'الصفحات', foot_contact: 'اتصل بنا', foot_addr: 'مبنى مسرح دوار الشمس، الطابق الثالث، شارع سامي الصلح، الطيونة' });
+const STEPS = {
+  en: [['Message us or walk in', 'Tell us on WhatsApp which test your doctor asked for; we tell you if fasting is needed.'], ['A quick sample', 'A few drops of blood are enough for most tests. Children get a finger-prick.'], ['Your result, explained', 'Most results are ready the same day. We walk you through any value you want to understand.']],
+  ar: [['راسلنا أو تفضّل بالزيارة', 'أخبرنا على واتساب أيّ فحص طلبه طبيبك، ونخبرك إن كان الصيام مطلوباً.'], ['عيّنة سريعة', 'بضع قطرات من الدم تكفي لمعظم الفحوصات. والأطفال تكفيهم وخزة إصبع.'], ['نتيجتك مع الشرح', 'معظم النتائج جاهزة في اليوم نفسه. ونشرح لك أيّ قيمة تريد فهمها.']] };
+const GL = { en: { cbc: 'Blood count · ≈ 1 min', electrolytes: 'Electrolytes · ≈ 1 min', chemistry: 'Biochemistry · 200 tests/h', hormones: 'Hormones · 9 min urgent' }, ar: { cbc: 'تعداد الدم · ≈ دقيقة', electrolytes: 'الأملاح · ≈ دقيقة', chemistry: 'الكيمياء · 200 فحص/ساعة', hormones: 'الهرمونات · 9 دقائق للطارئ' } };
+const WHY_ICONS = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-5.4 7-11a7 7 0 0 0-14 0c0 5.6 7 11 7 11z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' ];
+// The logo, rebuilt as vector art from the lab's own file (the green M over the dark-green N, the test tube between them, the navy E).
+const logoSVG = (c) => `<svg viewBox="0 0 300 160" aria-hidden="true"><g clip-path="url(#lg-c)"><path d="M14 72V0L100 62L186 0V72" fill="none" stroke="url(#lg-m)" stroke-width="28"/><path d="M14 88V160M14 88L186 160M186 88V160" fill="none" stroke="${c.n}" stroke-width="28"/><rect x="214" y="0" width="28" height="160" fill="${c.e}"/><rect x="214" y="0" width="86" height="26" fill="${c.e}"/><rect x="214" y="67" width="76" height="26" fill="${c.e}"/><rect x="214" y="134" width="86" height="26" fill="${c.e}"/><path d="M86 4V134a14 14 0 0 0 28 0V4" fill="${c.tube}" stroke="${c.rim}" stroke-width="5"/><path d="M89 104V134a11 11 0 0 0 22 0V104Z" fill="#8fbbd9"/></g></svg>`;
+const LOGO_LIGHT = { n: '#1f3d14', e: '#1f4e8c', tube: '#ffffff', rim: '#6d6d6d' }, LOGO_DARK = { n: '#4caf50', e: '#ffffff', tube: '#ffffff', rim: '#c9d3e3' };
+
+// ---------- Rendering ----------
+let lang = 'en';
+try { const s = localStorage.getItem('myne-lang'); if (s === 'ar' || s === 'en') lang = s; } catch (e) {}
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const t = (k) => UI[lang][k] || '';
+const dark = () => document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+function card(d) {
+  const x = d[lang];
+  return `<a class="card" href="#${d.id}"><div class="mark">${ICONS[d.icon]}</div><div class="k">${esc(x.kind)} · ${esc(x.maker)}</div><h3>${esc(x.name)}</h3><p>${esc(x.lead)}</p><div class="more">${esc(t('card_more'))}</div></a>`;
+}
+function renderStatic() {
+  document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  $('langTxt').textContent = t('lang');
+  $('q').placeholder = t('t_search');
+  $('brandA').innerHTML = `<span class="lg">${logoSVG(dark() ? LOGO_DARK : LOGO_LIGHT)}</span><div><b>Myne Laboratories</b><span>مختبرات ماين</span></div>`;
+  $('footLogo').innerHTML = logoSVG(LOGO_DARK);
+  const cards = DEVICES.map(card).join('');
+  $('homeDevices').innerHTML = cards; $('svcDevices').innerHTML = cards;
+  $('glance').innerHTML = DEVICES.map((d) => { const [n, tm] = GL[lang][d.id].split(' · '); return `<a class="grow" href="#${d.id}"><div class="mk">${ICONS[d.icon]}</div><div><b>${esc(d[lang].name)}</b><span>${esc(n)}</span></div><em>${esc(tm)}</em></a>`; }).join('');
+  $('steps').innerHTML = STEPS[lang].map((s, i) => `<div class="step"><div class="n">${i + 1}</div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>`).join('');
+  $('whyList').innerHTML = WHY.map((w, i) => `<div><div class="ic">${WHY_ICONS[i]}</div><b>${esc(w[lang][0])}</b><p>${esc(w[lang][1])}</p></div>`).join('');
+  $('popChips').innerHTML = POPULAR[lang].map((p) => `<span class="chip">${esc(p)}</span>`).join('');
+  $('aFacts').innerHTML = AFACTS[lang].map((f) => `<li>${esc(f)}</li>`).join('');
+  $('hours').innerHTML = HOURS[lang].map((h) => `<b>${esc(h[0])}</b><span>${esc(h[1])}</span>`).join('');
+  renderTests();
+}
+function renderDevice(d) {
+  const x = d[lang];
+  $('dMark').innerHTML = ICONS[d.icon]; $('dKind').textContent = `${x.kind} · ${x.maker}`; $('dName').textContent = x.name; $('dLead').textContent = x.lead;
+  $('dSpecs').innerHTML = x.specs.map((s) => `<div class="spec">${s}</div>`).join('');
+  $('dHow').textContent = x.how; $('dWho').innerHTML = x.who.map((w) => `<li>${esc(w)}</li>`).join(''); $('dTestsP').textContent = x.testsP;
+  $('dGroups').innerHTML = x.groups.map((g) => `<div class="tg2"><h4>${esc(g.name)}</h4><div class="d">${esc(g.d)}</div><div class="chips">${g.tests.map((n) => `<span class="chip">${esc(n)}</span>`).join('')}</div></div>`).join('');
+}
+function renderTests() {
+  const q = ($('q').value || '').trim().toLowerCase();
+  const rows = [];
+  for (const d of DEVICES) for (const g of d[lang].groups) for (const n of g.tests) rows.push({ n, g: g.name, d: g.d, dev: d[lang].name, id: d.id });
+  rows.sort((a, b) => a.n.localeCompare(b.n, lang));
+  const seen = new Set();
+  $('tBody').innerHTML = rows.filter((r) => { if (seen.has(r.n)) return false; seen.add(r.n); return !q || `${r.n} ${r.g} ${r.d} ${r.dev}`.toLowerCase().includes(q); })
+    .map((r) => `<tr><td><b>${esc(r.n)}</b></td><td>${esc(r.g)}<div style="color:var(--muted);font-size:14px">${esc(r.d)}</div></td><td><a href="#${r.id}">${esc(r.dev)}</a></td></tr>`).join('') || `<tr><td colspan="3" style="color:var(--muted)">${lang === 'ar' ? 'لا فحص بهذا الاسم. راسلنا على واتساب وسنجيبك.' : 'No test with that name. Write to us on WhatsApp and we will answer.'}</td></tr>`;
+}
+function route() {
+  const h = (location.hash || '#home').slice(1);
+  const dev = DEVICES.find((d) => d.id === h);
+  const view = dev ? 'device' : ['home', 'services', 'tests', 'about', 'contact'].includes(h) ? h : 'home';
+  document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== `v-${view}`; });
+  document.querySelectorAll('nav a[data-v]').forEach((a) => a.classList.toggle('on', a.dataset.v === view || (view === 'device' && a.dataset.v === 'services')));
+  if (dev) renderDevice(dev);
+  window.scrollTo(0, 0);
+}
+$('langBtn').addEventListener('click', () => { lang = lang === 'en' ? 'ar' : 'en'; try { localStorage.setItem('myne-lang', lang); } catch (e) {} renderStatic(); route(); });
+$('q').addEventListener('input', renderTests);
+window.addEventListener('hashchange', route);
+try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderStatic); } catch (e) {}
+renderStatic(); route();
+</script>
+
+</body>
+</html>

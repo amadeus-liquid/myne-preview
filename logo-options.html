@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Myne Logo Options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Cairo:wght@600;700;900&display=swap">
+<style>
+/* Layout: two logo options, each shown on white and on navy, side by side. */
+:root { --bg: #f4f7fb; --paper: #fff; --fg: #132040; --muted: #5a6b87; --line: #dfe6f0; --navy: #1f4e8c; --navy-ink: #0b1f42; --green: #46b02c; --green-deep: #2f8a1c }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0c1527; --paper: #142039; --fg: #e9eef7; --muted: #a7b4ca; --line: #26344f; --navy: #3f73c4; --navy-ink: #081634; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0c1527; --paper: #142039; --fg: #e9eef7; --muted: #a7b4ca; --line: #26344f; --navy: #3f73c4; --navy-ink: #081634; color-scheme: dark }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif; line-height: 1.5 }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 48px }
+h1 { font-size: 28px; font-weight: 800; margin: 0 0 6px }
+.sub { color: var(--muted); margin: 0 0 28px; max-width: 60em }
+h2 { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--green-deep); margin: 28px 0 10px; font-weight: 800 }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+.tile { border-radius: 16px; border: 1px solid var(--line); display: grid; place-items: center; padding: 36px 24px; min-height: 230px }
+.tile.w { background: #fff } .tile.d { background: #0b1f42 }
+.logo { display: flex; align-items: center; gap: 18px; max-width: 100% }
+.logo svg { height: 84px; width: auto; flex: none }
+.wm { line-height: 1.1 }
+.wm b { display: block; font-size: 22px; letter-spacing: .14em; font-weight: 800; white-space: nowrap }
+.wm span { display: block; font-family: 'Cairo', Tahoma, sans-serif; font-size: 22px; font-weight: 700; margin-top: 2px }
+.wm.b1 b { color: #1f4e8c } .wm.b1 span { color: #1f4e8c }
+.d .wm b, .d .wm span { color: #fff }
+.logo2 .wm b { font-size: 30px; letter-spacing: .02em; font-weight: 800; color: #0b1f42 }
+.logo2 .wm small { display: block; font-size: 12px; letter-spacing: .32em; font-weight: 700; color: #2f8a1c; margin-top: 2px }
+.logo2 .wm span { color: #1f4e8c; font-size: 20px }
+.d .logo2 .wm b, .d .logo2 .wm span { color: #fff } .d .logo2 .wm small { color: #9fe08a }
+p.note { color: var(--muted); font-size: 15px; margin: 10px 0 0; max-width: 60em }
+@media (max-width: 700px) { .pair { grid-template-columns: 1fr } .logo svg { height: 64px } .wm b { font-size: 17px } .logo2 .wm b { font-size: 24px } }
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="lg-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c8a1b"/><stop offset="1" stop-color="#66c93f"/></linearGradient>
+  <linearGradient id="lg-o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f4e8c"/><stop offset="1" stop-color="#46b02c"/></linearGradient>
+  <clipPath id="lg-c"><rect width="300" height="160"/></clipPath>
+</defs></svg>
+<div class="wrap">
+  <h1>Myne Laboratories, two logo options</h1>
+  <p class="sub">Option A is the laboratory's current logo, redrawn as clean vector art so it stays sharp at any size and works on dark backgrounds. Option B is a new proposal: the same idea (the M, the N, the test tube) in one modern mark with a cleaner wordmark.</p>
+
+  <h2>Option A, the current logo redrawn</h2>
+  <div class="pair">
+    <div class="tile w"><div class="logo"><svg viewBox="0 0 300 160"><g clip-path="url(#lg-c)"><path d="M14 72V0L100 62L186 0V72" fill="none" stroke="url(#lg-m)" stroke-width="28"/><path d="M14 88V160M14 88L186 160M186 88V160" fill="none" stroke="#1f3d14" stroke-width="28"/><rect x="214" width="28" height="160" fill="#1f4e8c"/><rect x="214" width="86" height="26" fill="#1f4e8c"/><rect x="214" y="67" width="76" height="26" fill="#1f4e8c"/><rect x="214" y="134" width="86" height="26" fill="#1f4e8c"/><path d="M86 4V134a14 14 0 0 0 28 0V4" fill="#fff" stroke="#6d6d6d" stroke-width="5"/><path d="M89 104V134a11 11 0 0 0 22 0V104Z" fill="#8fbbd9"/></g></svg><div class="wm b1"><b>MYNE LABORATORIES</b><span>مختبرات ماين</span></div></div></div>
+    <div class="tile d"><div class="logo"><svg viewBox="0 0 300 160"><g clip-path="url(#lg-c)"><path d="M14 72V0L100 62L186 0V72" fill="none" stroke="url(#lg-m)" stroke-width="28"/><path d="M14 88V160M14 88L186 160M186 88V160" fill="none" stroke="#4caf50" stroke-width="28"/><rect x="214" width="28" height="160" fill="#fff"/><rect x="214" width="86" height="26" fill="#fff"/><rect x="214" y="67" width="76" height="26" fill="#fff"/><rect x="214" y="134" width="86" height="26" fill="#fff"/><path d="M86 4V134a14 14 0 0 0 28 0V4" fill="#fff" stroke="#c9d3e3" stroke-width="5"/><path d="M89 104V134a11 11 0 0 0 22 0V104Z" fill="#8fbbd9"/></g></svg><div class="wm b1"><b>MYNE LABORATORIES</b><span>مختبرات ماين</span></div></div></div>
+  </div>
+  <p class="note">Same colours as the business card: the green gradient M, the dark-green N, the navy E, the tube with its blue sample.</p>
+
+  <h2>Option B, a new mark</h2>
+  <div class="pair">
+    <div class="tile w"><div class="logo logo2"><svg viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="url(#lg-o)"/><path d="M24 86V38l22 24M96 86V38L74 62" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 30v44a8 8 0 0 0 16 0V30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M55 58v16a5 5 0 0 0 10 0V58Z" fill="#9fe08a"/><path d="M48 30h24" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg><div class="wm"><b>MYNE</b><small>LABORATORIES</small><span>مختبرات ماين</span></div></div></div>
+    <div class="tile d"><div class="logo logo2"><svg viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="url(#lg-o)"/><path d="M24 86V38l22 24M96 86V38L74 62" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 30v44a8 8 0 0 0 16 0V30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M55 58v16a5 5 0 0 0 10 0V58Z" fill="#9fe08a"/><path d="M48 30h24" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg><div class="wm"><b>MYNE</b><small>LABORATORIES</small><span>مختبرات ماين</span></div></div></div>
+  </div>
+  <p class="note">One rounded square from navy to green, the M drawn as two strokes around a test tube with a green sample. It reads at app-icon size, on a sign, on a lab coat, and on a WhatsApp profile picture, which the current logo does not.</p>
+</div>
+
+</body>
+</html>
